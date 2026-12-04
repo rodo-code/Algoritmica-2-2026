@@ -1,4 +1,5 @@
 #include <iostream>
+#include <algorithm> 
 
 using namespace std;
 
@@ -30,9 +31,14 @@ void obtener_primos(int N){
 
 int main(){
     obtener_primos(10000);
-    for(int p: primos){
-        cout<<p<<" ";
+    cout<<primos.size()<<endl;
+    int A,B;
+    while(cin>>A>>B){ 
+    int pos_A = lower_bound(primos.begin(),primos.end(),A) - primos.begin();
+    int pos_B = lower_bound(primos.begin(),primos.end(),B) - primos.begin();
+    if(pos_B < primos.size() && primos[pos_B]<=B) cout<<pos_B - pos_A + 1<<endl;
+    else cout<<pos_B - pos_A <<endl;
     }
-    cout<<endl;
+    
     return 0;
 }
