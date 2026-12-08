@@ -48,5 +48,7 @@ int main(){
     cout<<tamanio(A)<<endl;
     cout<<tamanio(B)<<endl;
     cout<<producto_punto(A,B)<<endl;
+    cout<<angulo(A,B)<<endl;
+    cout<<producto_punto(A,D)<<endl;
     cout<<angulo(A,D)<<endl;
 }
