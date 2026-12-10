@@ -32,8 +32,8 @@ int orientacion(Punto A, Punto B, Punto C){
     Punto vectorAC = {C.x - A.x, C.y - A.y};
     double cruz = producto_cruz(vectorAB,vectorAC);
     if(cruz<0) return -1; // Retornar -1 si es sentido horario
-    if(cruz>0) return 1; // Retornar 1 si es sentido antihorario
-    if(cruz==0) return 0 // Retornar 0 si son colineales
+    else if(cruz>0) return 1; // Retornar 1 si es sentido antihorario
+    else return 0; // Retornar 0 si son colineales
 }
 
 double area_triangulo(Punto A, Punto B, Punto C){
@@ -41,6 +41,22 @@ double area_triangulo(Punto A, Punto B, Punto C){
     Punto vectorAC = {C.x - A.x, C.y - A.y};
     double area = abs(producto_cruz(vectorAB,vectorAC))/2;
     return area;
+}
+
+bool test_punto_en_segmento(Punto A, Punto B, Punto C){
+    // A es inicio de segmento. B es final del segmente, C es el punto a testear
+    Punto vectorAB = {B.x - A.x, B.y - A.y};
+    Punto vectorAC = {C.x - A.x, C.y - A.y};
+    double cruz = producto_cruz(vectorAB, vectorAC);
+    if(cruz != 0) return false;
+    if(min(A.x, B.x)<=C.x && C.x <= max(A.x, B.x) && min(A.y, B.y)<= C.y && C.y <= max (A.y, B.y)){
+        return true;
+    }
+    else return false;
+}
+
+bool test_interseccion(Punto A, Punto B, Punto C, Punto D){
+    // Diga true si se intersectan o false si no
 }
 
 int main(){
@@ -56,4 +72,8 @@ int main(){
     cout<<angulo(A,B)<<endl;
     cout<<producto_punto(A,D)<<endl;
     cout<<angulo(A,D)<<endl;
+    Punto E = {0,-1};
+    Punto F = {3,5};
+    Punto G = {2,4};
+    cout<<test_punto_en_segmento(E,F,G)<<endl;
 }
