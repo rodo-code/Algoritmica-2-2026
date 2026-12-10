@@ -24,18 +24,23 @@ double angulo(Punto A, Punto B){
 }
 
 double producto_cruz(Punto A, Punto B){
-    // Completar hasta hoy a las 23:00 y enviar por Telegram
+    return (A.x * B.y) - (A.y * B.x);
 }
 
 int orientacion(Punto A, Punto B, Punto C){
-    // Completar hasta hoy a las 23:00 y enviar por Telegram
-    // Retornar -1 si es sentido horario
-    // Retornar 1 si es sentido antihorario
-    // Retornar 0 si son colineales
+    Punto vectorAB = {B.x - A.x, B.y - A.y};
+    Punto vectorAC = {C.x - A.x, C.y - A.y};
+    double cruz = producto_cruz(vectorAB,vectorAC);
+    if(cruz<0) return -1; // Retornar -1 si es sentido horario
+    if(cruz>0) return 1; // Retornar 1 si es sentido antihorario
+    if(cruz==0) return 0 // Retornar 0 si son colineales
 }
 
 double area_triangulo(Punto A, Punto B, Punto C){
-    // Completar hasta hoy a las 23:00 y enviar por Telegram
+    Punto vectorAB = {B.x - A.x, B.y - A.y};
+    Punto vectorAC = {C.x - A.x, C.y - A.y};
+    double area = abs(producto_cruz(vectorAB,vectorAC))/2;
+    return area;
 }
 
 int main(){
