@@ -27,7 +27,7 @@ int main(){
         cout<<pr[i]<<" ";
     }
     // Imprimir cuantas veces aparece T en S
-    // Ej. S = abababacabbabc y T = ababa
+    // Ej. S = aabacabababacaba y T = ababa
     // Salida 2
     return 0;
 }
