@@ -1,4 +1,5 @@
 #include <iostream>
+#include <vector>
 
 using namespace std;
 
@@ -12,7 +13,7 @@ int obtener_hash(string S){
         int ascii = (int)(S[i]) - 96;
         suma += ascii;
     }
-    return suma;
+    return suma%m;
 }
 
 int main(){
